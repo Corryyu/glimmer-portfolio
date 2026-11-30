@@ -13,15 +13,15 @@ export const pageMeta = {
   },
   portfolio: {
     title: "作品集 · 郁国瑞 Guorui Yu",
-    description: "郁国瑞的产品作品集。体验券商 App 的下单纠错、换机验证，以及微光 Glimmer 与海外商户平台。",
+    description: "郁国瑞的产品作品集。体验跨市场委托、证券账户解锁，以及微光 Glimmer 与海外商户平台。",
   },
   tradeOrderCase: {
-    title: "券商 App 下单纠错 · 郁国瑞",
-    description: "体验券商 App 的数量校验和行内纠错，了解整手交易规则如何进入交互原型、需求和验收。",
+    title: "跨市场下单与委托回执 · 郁国瑞",
+    description: "下单后还没收到结果，用户该怎么办？体验查原订单，看一笔委托如何更新，并查看取舍与定稿验收规则。",
   },
   accountAccessCase: {
-    title: "换机登录与交易授权 · 郁国瑞",
-    description: "比较原设备与新设备的模拟流程，体验券商 App 如何安排登录、资产查看和下单时的验证。",
+    title: "券商账户安全与证券解锁 · 郁国瑞",
+    description: "体验已登录后查看持仓、继续下单和解锁过期，查看登录、换机与访问权限的产品取舍。",
   },
   glimmerCase: {
     title: "微光 Glimmer 项目案例 · 郁国瑞",

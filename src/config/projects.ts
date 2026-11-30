@@ -25,11 +25,11 @@ export interface ProjectSummary {
 export const brokerProjects = {
   "trade-order": {
     slug: "trade-order",
-    name: "券商 App 下单纠错",
-    tagline: "买入数量输错时，在输入处解释整手规则，并给出可确认的纠正操作。",
+    name: "跨市场下单与委托回执",
+    tagline: "点了买入却没收到结果。看一笔结果未知的订单如何保留、更新，以及什么时候能改撤。",
     type: "交易体验",
-    role: "下单交互、交易 PRD 与验收用例",
-    status: "原型验证 · PRD 定稿",
+    role: "交易规则、下单交互、委托状态与验收用例",
+    status: "PRD 定稿 · 交互原型",
     phase: "developing",
     accent: "#24705E",
     casePath: "/portfolio/trade-order",
@@ -38,8 +38,8 @@ export const brokerProjects = {
   },
   "device-authorization": {
     slug: "device-authorization",
-    name: "换机登录与交易授权",
-    tagline: "换手机后，分别判断登录、查看资产和下单哪些环节需要验证。",
+    name: "券商账户安全与证券解锁",
+    tagline: "打开 App 后，哪个动作才需要解锁？体验从查看持仓到下单，看看换机和解锁过期怎样处理。",
     type: "账户安全",
     role: "账户方案、认证流程与交互原型",
     status: "产品方案 · 交互原型",

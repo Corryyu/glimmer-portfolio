@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import type { ProjectSummary } from "@/config/projects";
+import { ProjectFilm, type PreviewFilm } from "./ProjectFilm";
 import { ProjectPreview } from "./ProjectPreview";
 
-export function ProjectCard({ project, heading: Heading }: { project: ProjectSummary; heading: "h2" | "h3" }) {
+export function ProjectCard({ project, heading: Heading, film }: { project: ProjectSummary; heading: "h2" | "h3"; film?: PreviewFilm }) {
+  const cover = project.preview ? <ProjectPreview kind={project.preview} /> : null;
   return (
-    <article className="project-card" data-reveal>
-      {project.preview && <ProjectPreview kind={project.preview} />}
+    <article className={film ? "project-card section-anchor" : "project-card"}
+      id={film ? project.slug : undefined} tabIndex={film ? -1 : undefined} data-reveal>
+      {film ? <ProjectFilm film={film} title={project.name}>{cover}</ProjectFilm> : cover}
       <div className="project-card-body">
         <p className="project-card-meta">{project.type}</p>
         <Heading className="project-card-title">

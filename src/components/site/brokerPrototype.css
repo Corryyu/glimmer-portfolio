@@ -1,0 +1,336 @@
+.broker-prototype {
+  --prototype-border: #34435c;
+  --prototype-muted: #aab9d0;
+  --prototype-highlight: #c7ddff;
+  --prototype-base: #121c2d;
+  --prototype-stage: #1c304a;
+  --phone-accent: #274fca;
+  --phone-amount: #183a9c;
+  --phone-tint: #e6edff;
+  --phone-surface: #f2f5fb;
+  --phone-ink: #17243a;
+  --phone-muted: #54657b;
+  --phone-line: #d9e2ef;
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--prototype-border);
+  border-radius: 1.25rem;
+  background: var(--prototype-base);
+  color: #eef4ff;
+  box-shadow: 0 1.25rem 2.8rem rgb(10 26 55 / .15);
+}
+
+.broker-prototype--trade {
+  --prototype-border: #345052;
+  --prototype-muted: #b1cbca;
+  --prototype-highlight: #b8eedc;
+  --prototype-base: #102320;
+  --prototype-stage: #1c3532;
+  --phone-accent: #126651;
+  --phone-amount: #135846;
+  --phone-tint: #e4f1eb;
+  --phone-surface: #f1f7f4;
+  --phone-ink: #142d26;
+  --phone-muted: #4b625a;
+  --phone-line: #d4e4dc;
+}
+
+.broker-prototype-toolbar,
+.broker-prototype-tabs,
+.broker-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .55rem;
+}
+
+.broker-prototype-toolbar {
+  padding: .7rem clamp(.75rem, 2vw, 1.25rem);
+  border-bottom: 1px solid var(--prototype-border);
+}
+
+.broker-prototype-toolbar-label {
+  margin-right: .2rem;
+  color: var(--prototype-muted);
+  font-size: .78rem;
+  font-weight: 620;
+}
+
+.broker-prototype-tabs button,
+.broker-prototype-tool {
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--prototype-border);
+  border-radius: .55rem;
+  color: #e9f1ff;
+  font-size: .8rem;
+  font-weight: 620;
+  line-height: 1.35;
+  text-align: start;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+
+.broker-prototype-tabs button:hover,
+.broker-prototype-tool:hover { border-color: var(--prototype-highlight); }
+
+.broker-prototype-tabs button[aria-pressed="true"] {
+  border-color: var(--prototype-highlight);
+  background: var(--prototype-highlight);
+  color: var(--prototype-base);
+}
+
+.site-frame .broker-prototype :focus-visible { outline-color: var(--prototype-highlight); }
+.site-frame .broker-prototype .broker-phone :focus-visible { outline-color: var(--phone-accent); }
+
+.broker-prototype-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(13.8rem, .82fr);
+  align-items: stretch;
+}
+
+.broker-prototype-stage {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  align-items: start;
+  padding: clamp(.65rem, 2vw, 1.65rem);
+  border-right: 1px solid var(--prototype-border);
+  background:
+    radial-gradient(ellipse at 45% 18%, var(--prototype-stage), transparent 72%),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 50% / 22px 22px,
+    linear-gradient(#ffffff08 1px, transparent 1px) 50% / 22px 22px,
+    var(--prototype-base);
+}
+
+.broker-phone {
+  width: min(100%, 21rem);
+  min-width: 0;
+  padding: .26rem;
+  border: 1px solid #6c7d91;
+  border-radius: 1.9rem;
+  background: #0b111d;
+  box-shadow: 0 1.3rem 2.35rem rgb(0 0 0 / .27);
+}
+
+.broker-phone-screen {
+  display: flex;
+  min-height: 32.8rem;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.58rem;
+  background: var(--phone-surface);
+  color: var(--phone-ink);
+  color-scheme: light;
+}
+
+.broker-phone-chrome {
+  display: grid;
+  height: 1.1rem;
+  place-items: center;
+  background: #fff;
+}
+
+.broker-phone-chrome span { width: 2.25rem; height: .21rem; border-radius: 1rem; background: #26344c; }
+
+.broker-phone-header {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;
+  padding: .55rem .85rem;
+  border-bottom: 1px solid var(--phone-line);
+  background: #fff;
+}
+
+.broker-phone-brand-mark {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 1.55rem;
+  place-items: center;
+  border-radius: .42rem;
+  background: var(--phone-accent);
+}
+
+.broker-phone-brand-mark::after {
+  width: .6rem;
+  height: .4rem;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  content: "";
+  transform: rotate(-38deg) translateY(-1px);
+}
+
+.broker-phone-app-title { flex: 1; font-size: .92rem; font-weight: 730; line-height: 1.35; scroll-margin-top: calc(var(--header-offset) + .75rem); }
+.broker-phone-header-context { color: var(--phone-muted); font-size: .71rem; line-height: 1.3; text-align: end; }
+
+.broker-phone-form { display: flex; flex: 1; flex-direction: column; }
+
+.broker-phone-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .66rem;
+  min-width: 0;
+  padding: .85rem;
+  font-size: .83rem;
+  line-height: 1.55;
+}
+
+.broker-phone-eyebrow { color: var(--phone-muted); font-size: .73rem; font-weight: 650; }
+.broker-phone-value { display: block; color: var(--phone-amount); font-size: clamp(1.18rem, 3.6vw, 1.85rem); font-weight: 730; letter-spacing: -.045em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.broker-phone-copy { color: var(--phone-muted); font-size: .81rem; }
+.broker-phone-card { padding: .7rem; border: 1px solid var(--phone-line); border-radius: .72rem; background: #fff; }
+.broker-phone-card[data-tone="featured"] { border-color: transparent; background: var(--phone-tint); }
+.broker-phone-card[data-kind="summary"] { border-color: transparent; background: var(--phone-tint); }
+.broker-phone-card > .broker-phone-value { margin: .23rem 0; }
+.broker-phone-card h3, .broker-phone-card h4 { font-size: 1rem; font-weight: 730; line-height: 1.35; }
+.broker-phone-card > .broker-phone-list { margin-top: .4rem; }
+.broker-phone-card[data-kind="security"] { padding: 1.05rem .92rem; }
+.broker-phone-card[data-kind="security"] > .broker-phone-notice { margin-top: .55rem; }
+
+.broker-phone-body:is([data-screen="sign-in"], [data-screen="device"], [data-screen="old-device"], [data-screen="identity"], [data-screen="unlock"]) {
+  justify-content: center;
+}
+
+.broker-phone-trend {
+  display: flex;
+  height: 2.7rem;
+  align-items: end;
+  gap: .16rem;
+  margin: .45rem .08rem 0;
+  border-bottom: 1px solid var(--phone-line);
+}
+
+.broker-phone-trend span { flex: 1; border-radius: .2rem .2rem 0 0; background: #5679dc; opacity: .4; }
+.broker-phone-trend span:nth-last-child(-n+5) { opacity: .74; }
+
+.broker-phone-symbol {
+  position: relative;
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  margin-bottom: .6rem;
+  place-items: center;
+  border-radius: .72rem;
+  background: var(--phone-tint);
+  color: var(--phone-accent);
+}
+
+.broker-phone-symbol::before {
+  width: .95rem;
+  height: .72rem;
+  border: 1.6px solid currentColor;
+  border-radius: .2rem;
+  content: "";
+}
+
+.broker-phone-symbol[data-symbol="key"]::before { width: .64rem; height: .64rem; margin-right: .45rem; border-radius: 50%; }
+.broker-phone-symbol[data-symbol="key"]::after { position: absolute; width: .58rem; height: .18rem; left: 1.23rem; border-bottom: 1.7px solid currentColor; border-right: 1.7px solid currentColor; content: ""; }
+.broker-phone-symbol[data-symbol="device"]::before { width: .65rem; height: 1.07rem; }
+.broker-phone-symbol[data-symbol="device"]::after { position: absolute; width: .23rem; bottom: .84rem; border-top: 1px solid currentColor; content: ""; }
+.broker-phone-symbol[data-symbol="lock"]::before { margin-top: .35rem; }
+.broker-phone-symbol[data-symbol="lock"]::after { position: absolute; width: .62rem; height: .49rem; top: .55rem; border: 1.5px solid currentColor; border-bottom: 0; border-radius: .5rem .5rem 0 0; content: ""; }
+.broker-phone-symbol[data-symbol="identity"]::after { position: absolute; width: .26rem; height: .26rem; border-radius: 50%; background: currentColor; content: ""; }
+.broker-phone-symbol[data-symbol="clock"]::before { width: 1rem; height: 1rem; border-radius: 50%; }
+.broker-phone-symbol[data-symbol="clock"]::after { position: absolute; width: .25rem; height: .32rem; left: 1.22rem; top: .94rem; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; content: ""; }
+
+.broker-phone-list { overflow: hidden; border: 1px solid var(--phone-line); border-radius: .7rem; background: #fff; }
+.broker-phone-list li { display: flex; justify-content: space-between; gap: .55rem; padding: .54rem .65rem; }
+.broker-phone-list li + li { border-top: 1px solid var(--phone-line); }
+.broker-phone-list li > :last-child { text-align: end; }
+.broker-phone-list strong, .broker-phone-list small { display: block; }
+.broker-phone-list small { color: var(--phone-muted); font-size: .7rem; }
+.broker-phone-list [data-tone="positive"] { color: #157352; }
+.broker-phone-list [data-tone="attention"] { color: #9d4546; }
+
+.broker-phone-section-heading { font-size: .84rem; font-weight: 700; }
+.broker-phone-order-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .18rem .5rem; }
+.broker-phone-order-counts { color: var(--phone-muted); font-size: .73rem; font-variant-numeric: tabular-nums; }
+.broker-phone-notice { padding: .62rem .68rem; border-radius: .58rem; background: var(--phone-tint); color: var(--phone-amount); font-size: .8rem; }
+.broker-phone-notice[data-tone="attention"] { background: #fff0d7; color: #7b4213; }
+.broker-phone-notice[data-tone="positive"] { background: #def2e6; color: #17543f; }
+.broker-phone-notice strong { display: block; margin-bottom: .14rem; }
+.broker-phone-card[data-kind="summary"] > .broker-phone-notice { width: fit-content; margin-top: .3rem; padding: .27rem .43rem; font-size: .74rem; }
+
+.broker-phone-actions { display: flex; flex-wrap: wrap; gap: .4rem; padding: .62rem .85rem .85rem; }
+
+.broker-phone-primary,
+.broker-phone-secondary {
+  min-height: 2.75rem;
+  padding: .38rem .52rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  font-size: .81rem;
+  font-weight: 680;
+  line-height: 1.35;
+  text-align: center;
+  transition: background-color .16s ease, opacity .16s ease, border-color .16s ease;
+}
+
+.broker-phone-primary { flex: 1 0 100%; background: var(--phone-accent); color: #fff; }
+.broker-phone-primary:hover { opacity: .88; }
+.broker-phone-primary:disabled { cursor: not-allowed; opacity: .5; }
+.broker-phone-secondary { flex: 1 1 auto; border-color: var(--phone-line); background: #fff; color: var(--phone-amount); }
+.broker-phone-secondary:hover { border-color: var(--phone-accent); }
+
+.broker-phone-order-field {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .22rem;
+  padding: .17rem .58rem;
+  border: 1px solid var(--phone-line);
+  border-radius: .53rem;
+  background: #fff;
+}
+
+.broker-phone-order-field[data-invalid="true"] { border-color: #9c5922; }
+.broker-phone-order-field:focus-within { outline: 2px solid var(--phone-accent); outline-offset: 2px; }
+.broker-phone-order-field input { min-width: 0; min-height: 2.6rem; flex: 1; background: transparent; color: var(--phone-ink); font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.site-frame .broker-phone .broker-phone-order-field input:focus-visible { outline: none; }
+.broker-phone-order-field > span { color: var(--phone-muted); font-size: .76rem; }
+.broker-phone-inline-action { margin-top: .24rem; min-height: 2rem; color: inherit; font-weight: 720; text-decoration: underline; text-underline-offset: .18em; }
+
+.broker-phone-rows > div { display: flex; justify-content: space-between; gap: .7rem; padding: .44rem 0; }
+.broker-phone-rows > div + div { border-top: 1px solid var(--phone-line); }
+.broker-phone-rows dt { color: var(--phone-muted); font-size: .75rem; }
+.broker-phone-rows dd { font-size: .8rem; font-weight: 650; text-align: end; font-variant-numeric: tabular-nums; }
+.broker-phone-checkbox { display: flex; align-items: flex-start; gap: .44rem; cursor: pointer; }
+.broker-phone-checkbox input { width: 1rem; height: 1rem; flex: 0 0 1rem; margin-top: .1rem; accent-color: var(--phone-accent); }
+
+.broker-prototype-inspector { min-width: 0; padding: clamp(.82rem, 2vw, 1.35rem); }
+.broker-inspector-heading { color: #f2f6ff; font-size: 1.03rem; font-weight: 710; }
+.broker-inspector-states { margin: .65rem 0 1rem; border-top: 1px solid var(--prototype-border); }
+.broker-inspector-states > div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem .65rem; padding: .57rem 0; border-bottom: 1px solid var(--prototype-border); }
+.broker-inspector-states dt { color: var(--prototype-muted); font-size: .79rem; }
+.broker-inspector-states dd { color: #eef4ff; font-size: .8rem; font-weight: 650; text-align: end; overflow-wrap: anywhere; }
+.broker-inspector-states [data-tone="positive"] dd { color: #a7efcd; }
+.broker-inspector-states [data-tone="attention"] dd { color: #ffdc9f; }
+.broker-inspector-note { padding: .55rem 0 .55rem .72rem; border-left: 2px solid var(--prototype-highlight); }
+.broker-inspector-note h4 { color: var(--prototype-highlight); font-size: .87rem; font-weight: 695; }
+.broker-inspector-note p { margin-top: .2rem; color: var(--prototype-muted); font-size: .82rem; line-height: 1.65; }
+.broker-inspector-actions { margin-top: .85rem; }
+.broker-inspector-actions-label { width: 100%; color: var(--prototype-muted); font-size: .74rem; }
+
+@media (max-width: 850px) {
+  .broker-phone-app-title { scroll-margin-top: calc(var(--header-offset) + 4.3rem); }
+}
+
+@media (max-width: 640px) {
+  .broker-prototype-toolbar-label { display: none; }
+  .broker-prototype-tabs { width: 100%; gap: .35rem; }
+  .broker-prototype-tabs button { flex: 1 1 auto; padding-inline: .42rem; text-align: center; }
+  .broker-prototype-grid { grid-template-columns: minmax(0, 1fr); }
+  .broker-prototype-stage { padding: .72rem; border-right: 0; border-bottom: 1px solid var(--prototype-border); }
+  .broker-phone-screen { min-height: 25.5rem; }
+  .broker-phone-body { padding: .65rem .78rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .broker-phone-body[data-screen] { animation: broker-phone-enter .22s ease-out both; }
+  @keyframes broker-phone-enter {
+    from { opacity: .72; transform: translateY(.17rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

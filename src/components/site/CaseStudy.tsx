@@ -3,14 +3,15 @@ import { Link, useNavigate } from "react-router-dom";
 import type { ProjectPreviewKind } from "@/config/projects";
 import { ProjectPreview } from "./ProjectPreview";
 
-export function CaseStudy({ title, description, facts, kind, chapters, demoPath, heroPreview, note, children }: {
+export function CaseStudy({ title, description, ownership, facts, kind, chapters, demoPath, chapterAction, note, children }: {
   title: string;
   description: string;
+  ownership?: string;
   facts: string[];
   kind: ProjectPreviewKind;
   chapters: Record<string, string>;
   demoPath?: string;
-  heroPreview?: ReactNode;
+  chapterAction?: { id: string; label: string; detail?: { id: string; label: string } };
   note?: string;
   children: ReactNode;
 }) {
@@ -77,10 +78,17 @@ export function CaseStudy({ title, description, facts, kind, chapters, demoPath,
         <div>
           <h1>{title}</h1>
           <p className="case-lead">{description}</p>
+          {ownership && <p className="case-ownership"><strong>我负责</strong> {ownership}</p>}
           <ul className="case-facts">{facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
           {demoPath && <Link to={demoPath} className="site-button site-button--primary">体验完整 Demo</Link>}
+          {chapterAction && (
+            <div className="case-hero-actions">
+              <Link to={{ hash: `#${chapterAction.id}` }} className="site-button site-button--primary">{chapterAction.label}</Link>
+              {chapterAction.detail && <Link to={{ hash: `#${chapterAction.detail.id}` }} className="site-text-link">{chapterAction.detail.label} →</Link>}
+            </div>
+          )}
         </div>
-        {heroPreview ?? <ProjectPreview kind={kind} />}
+        <ProjectPreview kind={kind} />
       </header>
       {note && <p className="case-note">{note}</p>}
 

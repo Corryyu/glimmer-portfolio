@@ -39,8 +39,12 @@ export function NowTab({ onJumpEcho }: { onJumpEcho: () => void }) {
       contentMode: generated.contentMode,
       createdAt: Date.now(),
     };
-    addCheckIn(checkIn);
-    setInsight(generated);
+    const profileSuggestions = generated.profileSuggestions?.map((suggestion) => ({
+      ...suggestion,
+      id: `${suggestion.id}-${checkIn.id}`,
+    }));
+    addCheckIn(checkIn, profileSuggestions);
+    setInsight({ ...generated, profileSuggestions });
     setStep("insight");
   };
 

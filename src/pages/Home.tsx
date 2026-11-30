@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { TradeOrderDemo } from "@/components/site/TradeOrderDemo";
+import { ProjectFilm } from "@/components/site/ProjectFilm";
+import { glimmerFilm } from "@/config/glimmerFilm";
 import { capabilities, toolCategories } from "@/config/home";
 import { brokerProjects, projects } from "@/config/projects";
 import { workExperience } from "@/config/resume";
@@ -38,10 +39,15 @@ export default function Home() {
           <p className="hero-intro">{site.intro}</p>
           <div className="hero-actions">
             <Link to="/resume" className="site-button site-button--primary">查看简历</Link>
-            <Link to={brokerProjects["trade-order"].casePath} className="site-button">看下单案例</Link>
+            <Link to={brokerProjects["trade-order"].casePath} className="site-button">看交易案例</Link>
           </div>
         </div>
-        <TradeOrderDemo />
+        <section className="hero-film" aria-label="微光 Glimmer 产品演示">
+          <ProjectFilm film={glimmerFilm} title="微光 Glimmer">
+            <img className="hero-film-poster" src={glimmerFilm.poster} width={glimmerFilm.width}
+              height={glimmerFilm.height} alt="微光 Glimmer 的情绪签到界面" decoding="async" />
+          </ProjectFilm>
+        </section>
       </section>
 
       <section id="selected-work" className="home-section section-anchor" tabIndex={-1} aria-labelledby="work-title">

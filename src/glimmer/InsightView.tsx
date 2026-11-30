@@ -28,7 +28,7 @@ export function InsightView({
   onDone: () => void;
   onEcho: () => void;
 }) {
-  const { acceptSuggestion, rejectSuggestion, hasSuggestion, store } = useGlimmerStore();
+  const { acceptSuggestion, rejectSuggestion, store } = useGlimmerStore();
   const moodDef = moodByKey[mood];
   const [feedback, setFeedback] = useState<"helpful" | "not-helpful" | null>(null);
 
@@ -134,10 +134,7 @@ export function InsightView({
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--site-accent)]">画像更新建议（需你确认）</p>
           <div className="space-y-3">
-            {insight.profileSuggestions.map((s) => (hasSuggestion(s.id) ? renderSuggestion({
-              ...s,
-              status: store.suggestions.find((x) => x.id === s.id)?.status ?? s.status,
-            }) : renderSuggestion(s)))}
+            {insight.profileSuggestions.map(renderSuggestion)}
           </div>
         </div>
       )}

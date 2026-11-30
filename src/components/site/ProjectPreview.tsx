@@ -126,21 +126,32 @@ function BrokerProjectPreview({ kind }: { kind: BrokerCaseKind }) {
   const trade = kind === "trade-order";
   return (
     <div className={`project-preview broker-thumbnail broker-thumbnail--${kind}`} aria-hidden="true">
-      <div className="broker-thumbnail-panel">
-        <p className="broker-thumbnail-caption">{trade ? "每手 100 股" : "新设备登录"}</p>
-        {trade ? (
-          <div className="broker-thumbnail-shares">
-            <div><span>用户输入</span><strong>150 <small>股</small></strong></div>
-            <span>→</span>
-            <div><span>可选纠正</span><strong>100 <small>股</small></strong></div>
-          </div>
-        ) : (
-          <ol className="broker-thumbnail-steps">
-            <li>通行密钥</li>
-            <li>设备确认</li>
-            <li>查看资产</li>
-          </ol>
-        )}
+      <div className="broker-cover-device">
+        <div className="broker-cover-device-title"><span />{trade ? "提交结果" : "证券解锁"}</div>
+        <div className="broker-cover-device-content">
+          <span className="broker-cover-caption">{trade ? "限价买入 · 150 股" : "已登录 · 首次查看持仓"}</span>
+          <strong>{trade ? "结果待确认" : "解锁证券访问"}</strong>
+          <p>{trade ? "在订单列表查看原委托。" : "解锁后继续查看你的资产。"}</p>
+          <span className="broker-cover-action">{trade ? "查看订单列表" : "解锁并查看资产"}</span>
+        </div>
+      </div>
+      <div className="broker-cover-facts">
+        <p>{trade ? "回执决定订单去向" : "何时需要解锁"}</p>
+        <dl>
+          {trade ? (
+            <>
+              <div><dt>未返回</dt><dd>处理中</dd></div>
+              <div><dt>已受理</dt><dd>进入挂单</dd></div>
+              <div><dt>已拒绝</dt><dd>进入已完成</dd></div>
+            </>
+          ) : (
+            <>
+              <div><dt>看行情</dt><dd>直接访问</dd></div>
+              <div><dt>首次看资产</dt><dd>解锁一次</dd></div>
+              <div><dt>接着下单</dt><dd>沿用解锁</dd></div>
+            </>
+          )}
+        </dl>
       </div>
     </div>
   );

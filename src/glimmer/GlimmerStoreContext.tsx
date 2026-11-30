@@ -12,12 +12,11 @@ import { loadStore, saveStore, resetStore, seedEchoData, suggestionToProfile } f
 
 interface GlimmerContextValue {
   store: GlimmerStore;
-  addCheckIn: (c: CheckIn) => void;
+  addCheckIn: (checkIn: CheckIn, suggestions?: readonly ProfileSuggestion[]) => void;
   resetDemo: () => void;
   acceptSuggestion: (id: string) => void;
   rejectSuggestion: (id: string) => void;
   addManualProfileItem: (item: Omit<ProfileItem, "id" | "confirmedAt">) => void;
-  hasSuggestion: (id: string) => boolean;
 }
 
 const GlimmerContext = createContext<GlimmerContextValue | null>(null);
@@ -37,8 +36,12 @@ export function GlimmerProvider({ children }: { children: ReactNode }) {
     saveStore(store);
   }, [store]);
 
-  const addCheckIn = useCallback((c: CheckIn) => {
-    setStore((prev) => ({ ...prev, checkIns: [...prev.checkIns, c] }));
+  const addCheckIn = useCallback((checkIn: CheckIn, suggestions: readonly ProfileSuggestion[] = []) => {
+    setStore((prev) => ({
+      ...prev,
+      checkIns: [...prev.checkIns, checkIn],
+      suggestions: [...prev.suggestions, ...suggestions],
+    }));
   }, []);
 
   const resetDemo = useCallback(() => {
@@ -48,21 +51,11 @@ export function GlimmerProvider({ children }: { children: ReactNode }) {
     setStore(seeded);
   }, []);
 
-  const upsertSuggestion = useCallback((suggestion: ProfileSuggestion) => {
-    setStore((prev) => {
-      const exists = prev.suggestions.some((s) => s.id === suggestion.id);
-      const suggestions = exists
-        ? prev.suggestions.map((s) => (s.id === suggestion.id ? suggestion : s))
-        : [...prev.suggestions, suggestion];
-      return { ...prev, suggestions };
-    });
-  }, []);
-
   const acceptSuggestion = useCallback(
     (id: string) => {
       setStore((prev) => {
         const target = prev.suggestions.find((s) => s.id === id);
-        if (!target) return prev;
+        if (target?.status !== "pending") return prev;
         const updated: ProfileSuggestion = { ...target, status: "accepted" };
         const suggestions = prev.suggestions.map((s) => (s.id === id ? updated : s));
         const already = prev.profile.some((p) => p.id === `profile-${id}`);
@@ -76,11 +69,13 @@ export function GlimmerProvider({ children }: { children: ReactNode }) {
   );
 
   const rejectSuggestion = useCallback((id: string) => {
-    upsertSuggestion({
-      ...(store.suggestions.find((s) => s.id === id) as ProfileSuggestion),
-      status: "rejected",
-    });
-  }, [store.suggestions, upsertSuggestion]);
+    setStore((prev) => ({
+      ...prev,
+      suggestions: prev.suggestions.map((suggestion) => (
+        suggestion.id === id && suggestion.status === "pending" ? { ...suggestion, status: "rejected" } : suggestion
+      )),
+    }));
+  }, []);
 
   const addManualProfileItem = useCallback((item: Omit<ProfileItem, "id" | "confirmedAt">) => {
     setStore((prev) => ({
@@ -92,14 +87,9 @@ export function GlimmerProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
-  const hasSuggestion = useCallback(
-    (id: string) => store.suggestions.some((s) => s.id === id),
-    [store.suggestions]
-  );
-
   const value = useMemo<GlimmerContextValue>(
-    () => ({ store, addCheckIn, resetDemo, acceptSuggestion, rejectSuggestion, addManualProfileItem, hasSuggestion }),
-    [store, addCheckIn, resetDemo, acceptSuggestion, rejectSuggestion, addManualProfileItem, hasSuggestion]
+    () => ({ store, addCheckIn, resetDemo, acceptSuggestion, rejectSuggestion, addManualProfileItem }),
+    [store, addCheckIn, resetDemo, acceptSuggestion, rejectSuggestion, addManualProfileItem]
   );
 
   return <GlimmerContext.Provider value={value}>{children}</GlimmerContext.Provider>;
