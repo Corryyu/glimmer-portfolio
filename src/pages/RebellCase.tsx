@@ -48,7 +48,7 @@ export default function RebellCase() {
         </dl>
         <div className="mt-5 flex flex-wrap gap-2">
           {c.overview.stack.map((s) => (
-            <span key={s} className="rounded-full bg-brand-primary/10 px-3 py-1.5 text-xs text-brand-primary">
+            <span key={s} className="rounded-md bg-canvas-soft px-2.5 py-1 text-xs text-ink-secondary ring-1 ring-canvas-border">
               {s}
             </span>
           ))}
@@ -106,7 +106,7 @@ export default function RebellCase() {
         <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {c.aiWorkflow.steps.map((step, i) => (
             <li key={step} className="card p-4">
-              <span className="text-xs font-bold text-brand-secondary">步骤 {i + 1}</span>
+              <span className="text-xs font-semibold text-ink-tertiary">步骤 {i + 1}</span>
               <p className="mt-1 text-sm text-ink">{step}</p>
             </li>
           ))}
@@ -119,7 +119,7 @@ export default function RebellCase() {
       <CaseChapter id="responsibility" title={chapters.responsibility}>
         <div className="mt-5 flex flex-wrap gap-2">
           {c.myRole.map((r) => (
-            <span key={r} className="rounded-full bg-brand-primary/10 px-3 py-1.5 text-sm text-brand-primary">
+            <span key={r} className="rounded-md bg-canvas-soft px-3 py-1 text-sm text-ink ring-1 ring-canvas-border">
               {r}
             </span>
           ))}

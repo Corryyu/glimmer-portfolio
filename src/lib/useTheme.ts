@@ -16,12 +16,13 @@ export function useTheme() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
+    document.documentElement.classList.toggle("dark", theme === "dark");
+
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.content = themeColor.dataset[theme] ?? themeColor.content;
     }
+
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {

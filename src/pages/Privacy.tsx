@@ -30,7 +30,7 @@ export default function Privacy() {
         <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-secondary">
           {points.map((p, i) => (
             <li key={i} className="flex gap-3">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-secondary" aria-hidden="true" />
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-tertiary" aria-hidden="true" />
               <span>{p}</span>
             </li>
           ))}
@@ -43,14 +43,14 @@ export default function Privacy() {
           <p className="mt-2 text-sm text-ink-secondary">
             通过邮箱、LinkedIn 或 GitHub 联系，不开发动态表单，不收集访客输入。
           </p>
-          <Link to="/" className="mt-3 inline-block text-sm text-brand-primary">返回首页查看联系方式 →</Link>
+          <Link to="/" className="site-text-link mt-3 inline-block text-sm">返回首页查看联系方式 →</Link>
         </div>
         <div className="card p-5">
           <h3 className="text-sm font-semibold text-ink">关于 Mock AI</h3>
           <p className="mt-2 text-sm text-ink-secondary">
             当前所有 AI 洞察均为本地预置结果，依据情绪与强度匹配，不调用在线模型。未来实时 AI 需独立安全后端，不会在浏览器中暴露 API Key。
           </p>
-          <Link to="/portfolio/glimmer" className="mt-3 inline-block text-sm text-brand-primary">查看产品案例 →</Link>
+          <Link to="/portfolio/glimmer" className="site-text-link mt-3 inline-block text-sm">查看产品案例 →</Link>
         </div>
       </div>
     </div>

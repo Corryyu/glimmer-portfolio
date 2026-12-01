@@ -94,7 +94,7 @@ export default function GlimmerCase() {
           {c.coreFlow.map((step, i) => (
             <li key={step} className="flex items-center gap-2">
               <span className="rounded-lg bg-canvas-soft px-3 py-1.5 text-sm text-ink ring-1 ring-canvas-border">
-                <span className="mr-1.5 text-xs text-brand-secondary">{i + 1}</span>
+                <span className="mr-1.5 text-xs text-ink-tertiary">{i + 1}</span>
                 {step}
               </span>
               {i < c.coreFlow.length - 1 && <span className="text-ink-tertiary" aria-hidden="true">→</span>}
@@ -159,7 +159,7 @@ export default function GlimmerCase() {
       <CaseChapter id="responsibility" title={chapters.responsibility}>
         <div className="mt-5 flex flex-wrap gap-2">
           {c.myRole.map((r) => (
-            <span key={r} className="rounded-full bg-brand-primary/10 px-3 py-1.5 text-sm text-brand-primary">
+            <span key={r} className="rounded-md bg-canvas-soft px-3 py-1 text-sm text-ink ring-1 ring-canvas-border">
               {r}
             </span>
           ))}

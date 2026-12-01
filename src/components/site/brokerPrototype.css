@@ -14,10 +14,10 @@
   margin-top: 1rem;
   overflow: hidden;
   border: 1px solid var(--prototype-border);
-  border-radius: 1.25rem;
+  border-radius: .85rem;
   background: var(--prototype-base);
   color: #eef4ff;
-  box-shadow: 0 1.25rem 2.8rem rgb(10 26 55 / .15);
+  box-shadow: 0 .65rem 1.75rem rgb(0 0 0 / .12);
 }
 
 .broker-prototype--trade {
@@ -95,11 +95,7 @@
   align-items: start;
   padding: clamp(.65rem, 2vw, 1.65rem);
   border-right: 1px solid var(--prototype-border);
-  background:
-    radial-gradient(ellipse at 45% 18%, var(--prototype-stage), transparent 72%),
-    linear-gradient(90deg, #ffffff08 1px, transparent 1px) 50% / 22px 22px,
-    linear-gradient(#ffffff08 1px, transparent 1px) 50% / 22px 22px,
-    var(--prototype-base);
+  background: var(--prototype-base);
 }
 
 .broker-phone {

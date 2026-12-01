@@ -53,8 +53,8 @@ export default {
         xl2: "1.25rem",
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(74,144,226,0.10)",
-        card: "0 1px 2px rgba(15,23,42,0.04), 0 12px 32px rgba(91,80,214,0.12)",
+        soft: "0 1px 2px rgba(0,0,0,0.04), 0 6px 18px rgba(0,0,0,0.05)",
+        card: "0 1px 2px rgba(0,0,0,0.04), 0 10px 24px rgba(0,0,0,0.06)",
       },
       keyframes: {
         breathe: {

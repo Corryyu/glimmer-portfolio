@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="theme-color" content="#5B50D6" />
+    <meta name="theme-color" content="#FFFFFF" data-light="#FFFFFF" data-dark="#0F0F0F" />
     <title>郁国瑞 Guorui Yu · C 端产品经理</title>
     <meta
       name="description"
@@ -20,13 +20,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       (function () {
+        var theme;
         try {
-          var saved = localStorage.getItem("glimmer-portfolio-theme");
+          theme = localStorage.getItem("glimmer-portfolio-theme");
+        } catch (e) {
+          // 存储不可用时使用系统主题。
+        }
+        if (theme !== "light" && theme !== "dark") {
           var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          if (saved === "dark" || (!saved && prefersDark)) {
-            document.documentElement.classList.add("dark");
-          }
-        } catch (e) {}
+          theme = prefersDark ? "dark" : "light";
+        }
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        themeColor.content = themeColor.dataset[theme];
       })();
     </script>
   </head>

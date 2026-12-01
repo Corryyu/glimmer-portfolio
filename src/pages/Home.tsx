@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ProjectFilm } from "@/components/site/ProjectFilm";
 import { glimmerFilm } from "@/config/glimmerFilm";
-import { capabilities, toolCategories } from "@/config/home";
+import { toolCategories } from "@/config/home";
 import { brokerProjects, projects } from "@/config/projects";
 import { workExperience } from "@/config/resume";
 import { site } from "@/config/site";
@@ -93,16 +93,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="capabilities-title" data-reveal>
-        <div className="section-heading"><h2 id="capabilities-title">核心能力</h2></div>
-        <div className="capabilities-grid">
-          {capabilities.map((capability) => (
-            <div key={capability.title}>
-              <h3>{capability.title}</h3>
-              <p>{capability.desc}</p>
-            </div>
-          ))}
-        </div>
+      <section className="home-section" aria-labelledby="tools-title" data-reveal>
+        <div className="section-heading"><h2 id="tools-title">常用工具与技术</h2></div>
         <dl className="tool-list" aria-label="工具与技术">
           {toolCategories.map((category) => (
             <div key={category.label}><dt>{category.label}</dt><dd>{category.items}</dd></div>

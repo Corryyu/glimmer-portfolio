@@ -4,8 +4,9 @@ import { brokerProjects } from "./projects";
 /** 公开展示的工作经历，按任职时间倒序排列。 */
 export const workExperience: WorkExperience[] = [
   {
+    company: "掌上智珠",
     role: "金融 App 产品经理",
-    period: "现职",
+    period: "2026.08.27 – 至今",
     bullets: [
       "设计港股、美股和沪深市场的下单交互，将每手股数、交易时段和账户购买力等规则写入表单提示、纠错动作与验收用例，完成交易模块 PRD 定稿。",
       "设计登录、资产查看与下单授权的分层方案，梳理换机验证和开户、绑户分流，在交互原型中覆盖登录与交易解锁的主要状态。",

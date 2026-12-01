@@ -37,11 +37,8 @@ export function Header() {
     <header className="site-header safe-top">
       <div className="container-site site-header-row">
         <Link to="/" className="site-brand" aria-label={`${site.fullName}，返回首页`}>
-          <span className="site-monogram" aria-hidden="true">GY</span>
-          <span>
-            <span className="site-brand-name">{site.name}</span>
-            <span className="site-brand-en" lang="en">{site.nameEn}</span>
-          </span>
+          <span className="site-brand-name">{site.name}</span>
+          <span className="site-brand-en" lang="en">{site.nameEn}</span>
         </Link>
 
         <nav className="site-nav" aria-label="主导航">{renderLinks()}</nav>
