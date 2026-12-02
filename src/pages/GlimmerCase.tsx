@@ -56,7 +56,7 @@ export default function GlimmerCase() {
         <p className="mt-4 max-w-prose text-sm leading-relaxed text-ink-secondary">{c.overview.summary}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {c.overview.notWhat.map((w) => (
-            <span key={w} className="rounded-full bg-rose-50 px-3 py-1 text-xs text-rose-600 ring-1 ring-rose-200">非 · {w}</span>
+            <span key={w} className="rounded-full bg-rose-50 px-3 py-1 text-xs text-rose-600 ring-1 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30">非 · {w}</span>
           ))}
         </div>
       </CaseChapter>
@@ -138,7 +138,7 @@ export default function GlimmerCase() {
             </div>
           ))}
         </div>
-        <p className="mt-4 rounded-xl bg-amber-50 p-4 text-xs leading-relaxed text-amber-800 ring-1 ring-amber-200">
+        <p className="mt-4 rounded-xl bg-amber-50 p-4 text-xs leading-relaxed text-amber-800 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-200 dark:ring-amber-500/30">
           ⚠ {c.disclaimer}
         </p>
       </CaseChapter>
@@ -183,7 +183,7 @@ export default function GlimmerCase() {
             <p className="font-semibold text-ink">体验微光 Glimmer Web App</p>
             <p className="mt-1 text-sm text-ink-secondary">3 分钟内完成情绪签到、AI 洞察、回响与画像的核心流程。</p>
           </div>
-          <Link to="/glimmer" className="btn-primary">体验 Web App</Link>
+          <Link to="/glimmer" className="site-button site-button--primary">体验 Web App</Link>
         </div>
         <p className="mt-4 text-xs text-ink-tertiary">
           这是微光 Glimmer 的交互式产品演示版本，部分数据及 AI 结果为演示内容。

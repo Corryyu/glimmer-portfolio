@@ -81,8 +81,8 @@ export default function RebellCase() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] ${
                     m.status === "live"
-                      ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-                      : "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
+                      ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30"
+                      : "bg-amber-50 text-amber-700 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30"
                   }`}
                 >
                   {m.status === "live" ? "已上线" : "持续迭代"}
@@ -112,7 +112,7 @@ export default function RebellCase() {
             </li>
           ))}
         </ol>
-        <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800 ring-1 ring-emerald-200">
+        <p className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
           ✓ {c.aiWorkflow.metric}
         </p>
       </CaseChapter>
@@ -134,7 +134,7 @@ export default function RebellCase() {
             <p className="font-semibold text-ink">返回作品集</p>
             <p className="mt-1 text-sm text-ink-secondary">查看其他项目案例。</p>
           </div>
-          <Link to="/portfolio" className="btn-secondary">返回作品集</Link>
+          <Link to="/portfolio" className="site-button">返回作品集</Link>
         </div>
       </section>
 

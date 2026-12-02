@@ -45,7 +45,7 @@ export default function Privacy() {
           <section aria-labelledby="privacy-contact">
             <h2 id="privacy-contact" className="document-section-title">联系方式</h2>
             <p className="mt-3 text-sm text-ink-secondary">
-              通过邮箱、LinkedIn 或 GitHub 联系，不开发动态表单，不收集访客输入。
+              仅提供邮箱联系，不开发动态表单，不收集访客输入。
             </p>
             <Link to="/" className="site-text-link mt-3 inline-block text-sm">返回首页查看联系方式 →</Link>
           </section>

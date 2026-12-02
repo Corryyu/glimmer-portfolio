@@ -8,10 +8,10 @@ export default function NotFound() {
       <p className="text-6xl font-bold tracking-tight text-ink">404</p>
       <p className="mt-3 text-base text-ink-secondary">你访问的页面不存在，或地址已变更。</p>
       <div className="mt-7 flex gap-3">
-        <Link to="/" className="btn-primary">
+        <Link to="/" className="site-button site-button--primary">
           返回首页
         </Link>
-        <Link to="/portfolio" className="btn-secondary">
+        <Link to="/portfolio" className="site-button">
           查看作品集
         </Link>
       </div>

@@ -240,8 +240,8 @@ export const statusLabel: Record<CaseStatus, string> = {
 };
 
 export const statusStyle: Record<CaseStatus, string> = {
-  live: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200",
-  webDemo: "bg-violet-50 text-violet-700 ring-1 ring-violet-200",
-  developing: "bg-amber-50 text-amber-700 ring-1 ring-amber-200",
-  planned: "bg-slate-100 text-slate-600 ring-1 ring-slate-200",
+  live: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30",
+  webDemo: "bg-violet-50 text-violet-700 ring-1 ring-violet-200 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-500/30",
+  developing: "bg-amber-50 text-amber-700 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30",
+  planned: "bg-slate-100 text-slate-600 ring-1 ring-slate-200 dark:bg-slate-500/15 dark:text-slate-300 dark:ring-slate-500/30",
 };
