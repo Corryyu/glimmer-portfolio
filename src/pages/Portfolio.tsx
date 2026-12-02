@@ -9,14 +9,16 @@ const filters: { key: FilterKey; label: string }[] = [
   { key: "all", label: "全部案例" },
   { key: "finance", label: "金融与合规" },
   { key: "ai", label: "AI 独立产品" },
-  { key: "overseas", label: "海外平台" },
+  { key: "overseas", label: "海外平台与增长" },
 ];
 
 function matchesFilter(slug: string, filter: FilterKey) {
   if (filter === "all") return true;
-  if (filter === "finance") return slug === "trade-order" || slug === "device-authorization";
+  if (filter === "finance") {
+    return slug === "trade-order" || slug === "device-authorization" || slug === "kyc-reuse";
+  }
   if (filter === "ai") return slug === "glimmer";
-  return slug === "rebell";
+  return slug === "rebell" || slug === "kyc-reuse" || slug === "affiliate-cashback";
 }
 
 export default function Portfolio() {
@@ -30,7 +32,7 @@ export default function Portfolio() {
         <div className="container-site">
           <h1>作品集</h1>
           <p className="case-lead">
-            4 个代表性产品案例，涵盖个人投资金融 App 交易与账户安全、独立设计与开发的 AI 情绪产品，以及海外商户平台全流程交付。
+            6 个代表性产品案例，涵盖个人投资金融 App 交易与账户安全、海外 KYB/KYC 合规编排、联盟返现商业化闭环，以及独立设计与开发的 AI 情绪产品。
           </p>
           <div className="filter-bar" role="tablist" aria-label="按领域筛选作品">
             {filters.map((f) => {

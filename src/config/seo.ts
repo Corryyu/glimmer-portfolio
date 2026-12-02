@@ -13,7 +13,7 @@ export const pageMeta = {
   },
   portfolio: {
     title: "作品集 · 郁国瑞 Guorui Yu",
-    description: "郁国瑞的产品作品集。体验跨市场委托、证券账户解锁，以及微光 Glimmer 与海外商户平台。",
+    description: "郁国瑞的产品作品集。包含金融 App 跨市场下单、账户安全解锁、海外 KYB/KYC 复用编排、联盟返现闭环及微光 Glimmer。",
   },
   tradeOrderCase: {
     title: "跨市场下单与委托回执 · 郁国瑞",
@@ -32,6 +32,16 @@ export const pageMeta = {
     title: "Rebell Group 海外商户平台案例 · 郁国瑞",
     description:
       "面向意大利市场的海外 B2B 商户平台 0→1：入驻、合规、营销、风控一体化的脱敏化产品案例。",
+  },
+  kycReuseCase: {
+    title: "KYB 商户入驻中的 KYC 复用与合规编排 · 郁国瑞",
+    description:
+      "海外金融合规深度案例：基于风险等级有效期的 C 端 KYC 复用、跨端 OTP 授权、Fail-Fast 编排与 10 年审计日志设计。",
+  },
+  affiliateCashbackCase: {
+    title: "海外联盟优惠聚合与分层返现闭环 · 郁国瑞",
+    description:
+      "海外商业化与增长深度案例：外部联盟接入、后台选品与分佣配置、clickref 归因对账与 Light/Full KYC 分层返现资金结算。",
   },
   glimmer: {
     title: "微光 Glimmer · 交互式产品演示",

@@ -4,6 +4,8 @@ import type { ProjectSummary } from "@/config/projects";
 function getDomainMeta(slug: string) {
   if (slug === "glimmer") return { label: "AI 独立产品", tone: "glimmer" as const };
   if (slug === "trade-order" || slug === "device-authorization") return { label: "金融 · 券商 App", tone: "finance" as const };
+  if (slug === "kyc-reuse") return { label: "海外金融合规", tone: "finance" as const };
+  if (slug === "affiliate-cashback") return { label: "海外商业化与增长", tone: "overseas" as const };
   return { label: "海外商户平台", tone: "overseas" as const };
 }
 

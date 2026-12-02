@@ -6,13 +6,18 @@ import { ProjectFilm } from "@/components/site/ProjectFilm";
 import { ProjectList } from "@/components/site/ProjectList";
 import { glimmerFilm } from "@/config/glimmerFilm";
 import { toolCategories } from "@/config/home";
-import { brokerCaseLabId, brokerProjects, glimmerProfileDecisionId, glimmerProject, rebellProject } from "@/config/projects";
+import { brokerCaseLabId, brokerProjects, glimmerProfileDecisionId, glimmerProject, rebellDeepProjects, rebellProject } from "@/config/projects";
 import { workExperience } from "@/config/resume";
 import { site } from "@/config/site";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 
 const tradeProject = brokerProjects["trade-order"];
-const otherProjects = [brokerProjects["device-authorization"], rebellProject];
+const otherProjects = [
+  brokerProjects["device-authorization"],
+  rebellDeepProjects["kyc-reuse"],
+  rebellDeepProjects["affiliate-cashback"],
+  rebellProject,
+];
 
 const specHighlights = [
   { label: "产品经验", value: "4 年+ · 金融 App 与海外 C/B 端" },
