@@ -7,7 +7,7 @@ export function Header() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+  const [indicator, setIndicator] = useState<{ left: number; width: number; opacity: number }>({
     left: 0,
     width: 0,
     opacity: 0,
@@ -24,7 +24,7 @@ export function Header() {
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 12);
+      setScrolled(window.scrollY > 10);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -39,10 +39,10 @@ export function Header() {
       if (!nav) return;
       const active = nav.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
       if (!active) {
-        setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+        setIndicator((prev) => ({ ...prev, opacity: 0 }));
         return;
       }
-      setPillStyle({
+      setIndicator({
         left: active.offsetLeft,
         width: active.offsetWidth,
         opacity: 1,
@@ -77,19 +77,18 @@ export function Header() {
     <header className="site-header safe-top" data-scrolled={scrolled}>
       <div className="container-site site-header-row">
         <Link to="/" className="site-brand" aria-label={`${site.fullName}，返回首页`}>
-          <span className="site-brand-mark" aria-hidden="true" />
           <span className="site-brand-name">{site.name}</span>
           <span className="site-brand-en" lang="en">{site.nameEn}</span>
         </Link>
 
         <nav className="site-nav" ref={navRef} aria-label="主导航">
           <span
-            className="site-nav-pill"
+            className="site-nav-indicator"
             aria-hidden="true"
             style={{
-              transform: `translateX(${pillStyle.left}px)`,
-              width: `${pillStyle.width}px`,
-              opacity: pillStyle.opacity,
+              transform: `translateX(${indicator.left}px)`,
+              width: `${indicator.width}px`,
+              opacity: indicator.opacity,
             }}
           />
           {renderLinks()}
@@ -97,11 +96,8 @@ export function Header() {
 
         <div className="site-header-actions">
           {site.contact.email && (
-            <a href={`mailto:${site.contact.email}`} className="header-cta-link">
-              <span>联系我</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
+            <a href={`mailto:${site.contact.email}`} className="header-contact-link">
+              联系我
             </a>
           )}
 
@@ -112,7 +108,7 @@ export function Header() {
             aria-label={themeAction}
             title={themeAction}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {theme === "dark" ? (
                 <>
                   <circle cx="12" cy="12" r="4" />
@@ -133,7 +129,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d={menuOpen ? "M18 6 6 18M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
             </svg>
           </button>

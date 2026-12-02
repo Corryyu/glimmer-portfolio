@@ -6,7 +6,7 @@ import { useDocumentTitle } from "@/lib/useDocumentTitle";
 type FilterKey = "all" | "finance" | "ai" | "overseas";
 
 const filters: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "全部案例" },
+  { key: "all", label: "全部" },
   { key: "finance", label: "金融与合规" },
   { key: "ai", label: "AI 独立产品" },
   { key: "overseas", label: "海外平台" },
@@ -28,19 +28,18 @@ export default function Portfolio() {
     <>
       <header className="site-page-intro">
         <div className="container-site">
-          <p className="section-kicker">PORTFOLIO</p>
-          <h1 className="mt-2">作品集</h1>
+          <h1>作品集</h1>
           <p className="case-lead">
             精选 4 个代表性产品案例，涵盖个人投资金融 App 交易与账户安全、独立设计与开发的 AI 情绪产品，以及海外商户平台全流程交付。
           </p>
-          <div className="filter-bar" role="tablist" aria-label="按领域筛选作品">
+          <div className="filter-tabs" role="tablist" aria-label="按领域筛选作品">
             {filters.map((f) => (
               <button
                 key={f.key}
                 type="button"
                 role="tab"
                 aria-selected={activeFilter === f.key}
-                className="filter-pill"
+                className="filter-tab"
                 data-active={activeFilter === f.key}
                 onClick={() => setActiveFilter(f.key)}
               >

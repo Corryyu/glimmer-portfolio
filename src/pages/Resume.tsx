@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { SpotlightCard } from "@/components/site/SpotlightCard";
 import { site } from "@/config/site";
 import { resumeFiles } from "@/config/resumeFiles";
 import {
@@ -37,20 +36,17 @@ export default function Resume() {
       <header className="site-page-intro">
         <div className="container-site resume-header-grid">
           <div>
-            <p className="section-kicker">CURRICULUM VITAE</p>
-            <h1 className="mt-2">{site.fullName}</h1>
+            <h1>{site.fullName}</h1>
             <p className="mt-2 text-base font-medium text-ink-secondary">{site.role} · {site.tagline}</p>
-            <div className="resume-meta-chips">
-              <span>{site.contact.email}</span>
-              <span>英国利兹大学 · 高级计算机科学硕士（Distinction）</span>
-              <span>英语可作为工作语言</span>
-            </div>
+            <p className="resume-meta-line">
+              {site.contact.email} ｜ 英国利兹大学 高级计算机科学硕士（Distinction） ｜ 英语可作为工作语言
+            </p>
           </div>
 
           <div className="resume-header-actions">
             {showPdf && (
               <a href={site.resume.pdf} download className="site-button site-button--primary">
-                下载 PDF 简历
+                下载 PDF
               </a>
             )}
             {showDocx && (
@@ -58,63 +54,57 @@ export default function Resume() {
                 下载 DOCX
               </a>
             )}
-            <button type="button" className="site-button" onClick={handleCopyEmail}>
-              {copied ? "✓ 已复制邮箱" : "复制邮箱"}
+            <button type="button" className="site-button" onClick={handleCopyEmail} data-copied={copied}>
+              {copied ? "已复制邮箱" : "复制邮箱"}
             </button>
           </div>
         </div>
       </header>
 
       <div className="container-site site-document-page resume-page-body">
-        <section data-reveal>
+        <section className="resume-section" data-reveal>
           <h2 className="document-section-title">个人概述</h2>
           <p className="resume-summary-text">{resumeSummary}</p>
         </section>
 
-        <section className="mt-12" data-reveal>
+        <section className="resume-section" data-reveal>
           <h2 className="document-section-title">工作经历</h2>
-          <div className="resume-timeline">
-            {workExperience.map((w, index) => (
-              <article key={w.company ?? w.role} className="resume-timeline-item">
-                <span className="timeline-node" data-current={index === 0} aria-hidden="true" />
-                <div className="resume-timeline-card">
-                  <div className="resume-entry-head">
-                    <div>
-                      <h3 className="resume-entry-company">{w.company ?? w.role}</h3>
-                      {w.company && <p className="resume-entry-role">{w.role}</p>}
-                    </div>
-                    <span className="resume-entry-period">{w.period}</span>
+          <div className="resume-entries">
+            {workExperience.map((w) => (
+              <article key={w.company ?? w.role} className="resume-entry">
+                <div className="resume-entry-head">
+                  <div>
+                    <h3 className="resume-entry-company">{w.company ?? w.role}</h3>
+                    {w.company && <p className="resume-entry-role">{w.role}</p>}
                   </div>
-                  <ul className="resume-bullet-list">
-                    {w.bullets.map((b, i) => (
-                      <li key={i}>{b}</li>
-                    ))}
-                  </ul>
-                  {w.cases && (
-                    <div className="resume-case-links">
-                      {w.cases.map((item) => (
-                        <Link key={item.to} to={item.to} className="site-text-link text-sm">
-                          {item.label} →
-                        </Link>
-                      ))}
-                    </div>
-                  )}
+                  <span className="resume-entry-period">{w.period}</span>
                 </div>
+                <ul className="resume-bullet-list">
+                  {w.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+                {w.cases && (
+                  <div className="resume-case-links">
+                    {w.cases.map((item) => (
+                      <Link key={item.to} to={item.to} className="site-text-link text-sm">
+                        {item.label} →
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </article>
             ))}
           </div>
         </section>
 
-        <section className="mt-12" data-reveal>
+        <section className="resume-section" data-reveal>
           <h2 className="document-section-title">个人独立项目</h2>
-          <SpotlightCard className="resume-project-card mt-5" tone="glimmer">
+          <article className="resume-entry resume-entry--single">
             <div className="resume-entry-head">
               <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="resume-entry-company">微光 Glimmer</h3>
-                  <span className="domain-pill" data-tone="glimmer">独立产品与开发</span>
-                </div>
-                <p className="resume-entry-role">AI 情绪自助与自我觉察 iOS App</p>
+                <h3 className="resume-entry-company">微光 Glimmer</h3>
+                <p className="resume-entry-role">AI 情绪自助与自我觉察 iOS App（独立产品与开发）</p>
               </div>
               <span className="resume-entry-period">{glimmerCase.overview.period}</span>
             </div>
@@ -125,41 +115,37 @@ export default function Resume() {
             </ul>
             <div className="resume-case-links">
               <Link to="/portfolio/glimmer" className="site-text-link text-sm">查看项目案例 →</Link>
-              <Link to="/glimmer" className="site-text-link text-sm">在线体验 Web App →</Link>
+              <Link to="/glimmer" className="site-text-link text-sm">体验 Web App →</Link>
             </div>
-          </SpotlightCard>
+          </article>
         </section>
 
-        <section className="mt-12" data-reveal>
+        <section className="resume-section" data-reveal>
           <h2 className="document-section-title">教育背景</h2>
-          <div className="resume-edu-grid mt-5">
+          <div className="resume-entries">
             {education.map((e) => (
-              <SpotlightCard key={e.school} className="resume-edu-card">
+              <div key={e.school} className="resume-entry">
                 <div className="resume-entry-head">
                   <p className="resume-entry-company">{e.school}</p>
                   <span className="resume-entry-period">{e.period}</span>
                 </div>
-                <p className="resume-entry-role mt-1">{e.degree}</p>
-                {e.detail && <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">{e.detail}</p>}
-              </SpotlightCard>
+                <p className="resume-entry-role">{e.degree}</p>
+                {e.detail && <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{e.detail}</p>}
+              </div>
             ))}
           </div>
         </section>
 
-        <section className="mt-12" data-reveal>
+        <section className="resume-section" data-reveal>
           <h2 className="document-section-title">核心技能</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="resume-skill-list">
             {skillGroups.map((g) => (
-              <SpotlightCard key={g.title} className="resume-skill-card">
-                <p className="tool-group-label">{g.title}</p>
-                <div className="tool-pills mt-3">
-                  {g.items.map((item) => (
-                    <span key={item} className="tool-pill">{item}</span>
-                  ))}
-                </div>
-              </SpotlightCard>
+              <div key={g.title}>
+                <dt>{g.title}</dt>
+                <dd>{g.items.join(" · ")}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
 
         {!showDocx && !showPdf && (

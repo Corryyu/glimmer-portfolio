@@ -8,11 +8,7 @@ export function Footer() {
       <div className="container-site">
         <div className="footer-main">
           <div className="footer-identity">
-            <div className="footer-brand-row">
-              <span className="site-brand-mark" aria-hidden="true" />
-              <p className="footer-name">{site.fullName}</p>
-              <span className="footer-role-pill">{site.role}</span>
-            </div>
+            <p className="footer-name">{site.fullName}</p>
             <div className="footer-contact-links">
               {contact.email && <a className="site-text-link" href={`mailto:${contact.email}`}>{contact.email}</a>}
               {contact.linkedin && <a className="site-text-link" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
@@ -25,9 +21,9 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <div className="footer-bottom">
-          <p className="footer-note">© {new Date().getFullYear()} {site.fullName} · 个人作品集与微光 Glimmer 产品演示，不提供医疗或心理诊断服务。</p>
-        </div>
+        <p className="footer-note">
+          © {new Date().getFullYear()} {site.fullName} · 个人作品集与微光 Glimmer 产品演示，不提供医疗或心理诊断服务。
+        </p>
       </div>
     </footer>
   );
