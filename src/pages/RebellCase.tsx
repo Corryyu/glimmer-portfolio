@@ -1,4 +1,5 @@
 import { CaseChapter, CaseStudy, DecisionList } from "@/components/site/CaseStudy";
+import { RebellPreview } from "@/components/site/ProjectPreview";
 import { Link } from "react-router-dom";
 import { rebellCase } from "@/config/rebellCase";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
@@ -21,7 +22,7 @@ export default function RebellCase() {
       title={c.overview.name}
       description={c.overview.positioning}
       facts={[c.overview.platform, c.overview.period, "已上线 · 脱敏案例"]}
-      kind="rebell"
+      cover={<RebellPreview />}
       chapters={chapters}
       note={c.overview.sensitiveNote}
     >

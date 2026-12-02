@@ -1,4 +1,5 @@
 import type { NavLink } from "@/types";
+import { glimmerProject } from "./projects";
 
 /** 集中配置：个人资料、联系方式、导航、页脚。
  *  缺失字段留空，页面会隐藏对应入口，绝不虚构联系方式。 */
@@ -8,8 +9,10 @@ export const site = {
   fullName: "郁国瑞 Guorui Yu",
   role: "C 端产品经理",
   tagline: "金融 App · AI 应用",
-  intro:
-    "目前做面向个人投资者的金融 App 产品设计，也在独立设计和开发 AI 情绪自助产品「微光 Glimmer」。",
+  intro: {
+    lead: "我为个人投资者设计金融 App，也在独立开发 AI 情绪记录 App",
+    project: `「${glimmerProject.name}」。`,
+  },
   introExtended:
     "利兹大学高级计算机科学硕士，日常自己画原型、写英文 PRD，也能直接用 SwiftUI 和 Python 验证技术方案。",
   contact: {

@@ -2,16 +2,15 @@ import type { ReactNode, Ref } from "react";
 import "./brokerPrototype.css";
 
 interface BrokerPrototypeProps {
-  variant: "trade" | "access";
   label: string;
   controls: ReactNode;
   inspector: ReactNode;
   children: ReactNode;
 }
 
-export function BrokerPrototype({ variant, label, controls, inspector, children }: BrokerPrototypeProps) {
+export function BrokerPrototype({ label, controls, inspector, children }: BrokerPrototypeProps) {
   return (
-    <section className={`broker-prototype broker-prototype--${variant}`} aria-label={label}>
+    <section className="broker-prototype" aria-label={label}>
       <div className="broker-prototype-toolbar">
         <span className="broker-prototype-toolbar-label">模拟情境</span>
         {controls}

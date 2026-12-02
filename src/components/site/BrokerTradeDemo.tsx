@@ -110,7 +110,6 @@ export function BrokerTradeDemo() {
 
   return (
     <BrokerPrototype
-      variant="trade"
       label="跨市场委托演示"
       controls={(
         <div className="broker-prototype-tabs" role="group" aria-label="选择委托情境">

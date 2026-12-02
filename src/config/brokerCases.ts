@@ -6,7 +6,7 @@ interface BrokerCaseContent {
   ownership: string;
   scenario: string;
   flow: { label: string; detail: string }[];
-  labAction: string;
+  labAction?: string;
   labIntro: string;
   comparison: { question: string; options: { label: string; title: string; detail: string; selected?: true }[] };
   decisions: { question: string; choice: string; reason: string; tradeoff: string }[];
@@ -27,7 +27,6 @@ export const brokerCases: Record<BrokerCaseKind, BrokerCaseContent> = {
       { label: "提交前复核", detail: "展示委托数量与金额。动用融资时，请用户核对资金成本。" },
       { label: "提交后查单", detail: "结果待确认时保留原委托。收到确切回执后更新订单状态。" },
     ],
-    labAction: "试试怎么查刚才那笔订单",
     labIntro: "你刚提交了一笔买入，结果还没回来。点「查看订单列表」，看看这笔买入现在在哪里。",
     comparison: {
       question: "回执暂时未知，怎样让用户继续？",

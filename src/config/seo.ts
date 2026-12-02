@@ -9,7 +9,7 @@ export interface PageMeta {
 export const pageMeta = {
   home: {
     title: `${site.fullName} · ${site.role}`,
-    description: `${site.name}，${site.role}。${site.intro}查看网页简历与代表案例。`,
+    description: `${site.name}，${site.role}。${site.intro.lead}${site.intro.project}查看网页简历与代表案例。`,
   },
   portfolio: {
     title: "作品集 · 郁国瑞 Guorui Yu",

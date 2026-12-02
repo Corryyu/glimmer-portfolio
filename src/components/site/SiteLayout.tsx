@@ -2,6 +2,7 @@ import { Suspense, useEffect, useLayoutEffect, useRef, type RefObject } from "re
 import { Link, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { ScrollToTop } from "./ScrollToTop";
 import "./site.css";
 import "./brokerDemos.css";
 
@@ -24,22 +25,42 @@ function RouteContent({ main }: { main: RefObject<HTMLElement> }) {
   }, [hash, key, navigation, pathname]);
 
   useEffect(() => {
-    if (!main.current || !("IntersectionObserver" in window)
-      || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = main.current;
+    if (!root) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.setAttribute("data-entered", "");
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.12 });
+    const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (elements.length === 0) return;
 
-    main.current.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      elements.forEach((el) => el.setAttribute("data-entered", ""));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.setAttribute("data-entered", "");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+    );
+
+    elements.forEach((element) => {
+      if (element.hasAttribute("data-entered")) return;
+      observer.observe(element);
+    });
+
     return () => observer.disconnect();
   }, [main, pathname]);
 
-  return <Outlet />;
+  return (
+    <div key={pathname} className="route-stage">
+      <Outlet />
+    </div>
+  );
 }
 
 function RouteFallback() {
@@ -64,6 +85,7 @@ export function SiteLayout() {
         </Suspense>
       </main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }

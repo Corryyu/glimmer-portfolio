@@ -2,12 +2,13 @@ import { Link } from "react-router-dom";
 import { AccountAccessDemo } from "@/components/site/AccountAccessDemo";
 import { BrokerTradeDemo } from "@/components/site/BrokerTradeDemo";
 import { CaseChapter, CaseStudy, DecisionList } from "@/components/site/CaseStudy";
+import { AccountAccessPreview } from "@/components/site/ProjectPreview";
 import { brokerCases } from "@/config/brokerCases";
-import { brokerProjects, type BrokerCaseKind } from "@/config/projects";
+import { brokerCaseLabId, brokerProjects, type BrokerCaseKind } from "@/config/projects";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 
 const chapters = {
-  lab: "关键体验",
+  [brokerCaseLabId]: "关键体验",
   decisions: "产品取舍",
   verification: "验收证据",
   scenario: "完整场景",
@@ -24,15 +25,20 @@ export default function BrokerCase({ kind }: { kind: BrokerCaseKind }) {
   return (
     <CaseStudy
       key={kind}
+      tone="finance"
       title={content.title}
       description={content.description}
       ownership={content.ownership}
       facts={["券商 App", project.status]}
-      kind={kind}
+      cover={trade ? undefined : <AccountAccessPreview />}
       chapters={chapters}
-      chapterAction={{ id: "lab", label: content.labAction, detail: { id: "decisions", label: "看取舍与验收" } }}
+      chapterAction={content.labAction ? {
+        id: brokerCaseLabId,
+        label: content.labAction,
+        detail: { id: "decisions", label: "看取舍与验收" },
+      } : undefined}
     >
-      <CaseChapter id="lab" title={chapters.lab}>
+      <CaseChapter id={brokerCaseLabId} title={chapters[brokerCaseLabId]}>
         <p className="broker-case-paragraph">{content.labIntro}</p>
         {trade ? <BrokerTradeDemo /> : <AccountAccessDemo />}
       </CaseChapter>

@@ -18,41 +18,46 @@ const points = [
 export default function Privacy() {
   useDocumentTitle("privacy");
   return (
-    <div className="container-site py-16">
-      <p className="eyebrow">隐私与产品边界</p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">隐私与产品边界说明</h1>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-        这是面向招聘方与访客的 Demo 说明，不是正式法律文件。它说明网站用途、数据去向与微光 Glimmer 的产品边界。
-      </p>
-
-      <div className="mt-8 card p-6">
-        <h2 className="text-base font-semibold text-ink">要点</h2>
-        <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-secondary">
-          {points.map((p, i) => (
-            <li key={i} className="flex gap-3">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-tertiary" aria-hidden="true" />
-              <span>{p}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <div className="card p-5">
-          <h3 className="text-sm font-semibold text-ink">联系方式</h3>
-          <p className="mt-2 text-sm text-ink-secondary">
-            通过邮箱、LinkedIn 或 GitHub 联系，不开发动态表单，不收集访客输入。
+    <>
+      <header className="site-page-intro">
+        <div className="container-site">
+          <h1>隐私与产品边界说明</h1>
+          <p className="case-lead">
+            这是面向招聘方与访客的 Demo 说明，不是正式法律文件。它说明网站用途、数据去向与微光 Glimmer 的产品边界。
           </p>
-          <Link to="/" className="site-text-link mt-3 inline-block text-sm">返回首页查看联系方式 →</Link>
         </div>
-        <div className="card p-5">
-          <h3 className="text-sm font-semibold text-ink">关于 Mock AI</h3>
-          <p className="mt-2 text-sm text-ink-secondary">
-            当前所有 AI 洞察均为本地预置结果，依据情绪与强度匹配，不调用在线模型。未来实时 AI 需独立安全后端，不会在浏览器中暴露 API Key。
-          </p>
-          <Link to="/portfolio/glimmer" className="site-text-link mt-3 inline-block text-sm">查看产品案例 →</Link>
+      </header>
+
+      <div className="container-site site-document-page">
+        <section aria-labelledby="privacy-points">
+          <h2 id="privacy-points" className="document-section-title">要点</h2>
+          <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink-secondary">
+            {points.map((p, i) => (
+              <li key={i} className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-tertiary" aria-hidden="true" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <section aria-labelledby="privacy-contact">
+            <h2 id="privacy-contact" className="document-section-title">联系方式</h2>
+            <p className="mt-3 text-sm text-ink-secondary">
+              通过邮箱、LinkedIn 或 GitHub 联系，不开发动态表单，不收集访客输入。
+            </p>
+            <Link to="/" className="site-text-link mt-3 inline-block text-sm">返回首页查看联系方式 →</Link>
+          </section>
+          <section aria-labelledby="privacy-ai">
+            <h2 id="privacy-ai" className="document-section-title">关于 Mock AI</h2>
+            <p className="mt-3 text-sm text-ink-secondary">
+              当前所有 AI 洞察均为本地预置结果，依据情绪与强度匹配，不调用在线模型。未来实时 AI 需独立安全后端，不会在浏览器中暴露 API Key。
+            </p>
+            <Link to="/portfolio/glimmer" className="site-text-link mt-3 inline-block text-sm">查看产品案例 →</Link>
+          </section>
         </div>
       </div>
-    </div>
+    </>
   );
 }

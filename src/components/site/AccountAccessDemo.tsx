@@ -343,7 +343,6 @@ export function AccountAccessDemo() {
 
   return (
     <BrokerPrototype
-      variant="access"
       label="换机登录与证券访问演示"
       controls={
         <div className="broker-prototype-tabs" role="group" aria-label="选择起始情境">

@@ -1,38 +1,22 @@
 .broker-prototype {
-  --prototype-border: #34435c;
-  --prototype-muted: #aab9d0;
-  --prototype-highlight: #c7ddff;
-  --prototype-base: #121c2d;
-  --prototype-stage: #1c304a;
-  --phone-accent: #274fca;
-  --phone-amount: #183a9c;
-  --phone-tint: #e6edff;
-  --phone-surface: #f2f5fb;
-  --phone-ink: #17243a;
-  --phone-muted: #54657b;
-  --phone-line: #d9e2ef;
+  --prototype-border: rgb(var(--canvas-border));
+  --prototype-muted: rgb(var(--ink-secondary));
+  --prototype-highlight: var(--case-accent);
+  --prototype-positive: #246041;
+  --prototype-attention: #79501f;
+  --phone-accent: #222222;
+  --phone-tint: #ebebeb;
+  --phone-surface: #f5f5f5;
+  --phone-ink: #171717;
+  --phone-muted: #555555;
+  --phone-line: #d9d9d9;
   margin-top: 1rem;
-  overflow: hidden;
-  border: 1px solid var(--prototype-border);
-  border-radius: .85rem;
-  background: var(--prototype-base);
-  color: #eef4ff;
-  box-shadow: 0 .65rem 1.75rem rgb(0 0 0 / .12);
+  color: rgb(var(--ink));
 }
 
-.broker-prototype--trade {
-  --prototype-border: #345052;
-  --prototype-muted: #b1cbca;
-  --prototype-highlight: #b8eedc;
-  --prototype-base: #102320;
-  --prototype-stage: #1c3532;
-  --phone-accent: #126651;
-  --phone-amount: #135846;
-  --phone-tint: #e4f1eb;
-  --phone-surface: #f1f7f4;
-  --phone-ink: #142d26;
-  --phone-muted: #4b625a;
-  --phone-line: #d4e4dc;
+.dark .broker-prototype {
+  --prototype-positive: #a7efcd;
+  --prototype-attention: #ffdc9f;
 }
 
 .broker-prototype-toolbar,
@@ -45,8 +29,7 @@
 }
 
 .broker-prototype-toolbar {
-  padding: .7rem clamp(.75rem, 2vw, 1.25rem);
-  border-bottom: 1px solid var(--prototype-border);
+  padding-block: .6rem 1rem;
 }
 
 .broker-prototype-toolbar-label {
@@ -62,7 +45,7 @@
   padding: .35rem .65rem;
   border: 1px solid var(--prototype-border);
   border-radius: .55rem;
-  color: #e9f1ff;
+  color: rgb(var(--ink));
   font-size: .8rem;
   font-weight: 620;
   line-height: 1.35;
@@ -76,7 +59,7 @@
 .broker-prototype-tabs button[aria-pressed="true"] {
   border-color: var(--prototype-highlight);
   background: var(--prototype-highlight);
-  color: var(--prototype-base);
+  color: var(--site-on-primary);
 }
 
 .site-frame .broker-prototype :focus-visible { outline-color: var(--prototype-highlight); }
@@ -86,6 +69,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(13.8rem, .82fr);
   align-items: stretch;
+  gap: clamp(1rem, 3vw, 2.5rem);
 }
 
 .broker-prototype-stage {
@@ -94,18 +78,16 @@
   justify-items: center;
   align-items: start;
   padding: clamp(.65rem, 2vw, 1.65rem);
-  border-right: 1px solid var(--prototype-border);
-  background: var(--prototype-base);
 }
 
 .broker-phone {
   width: min(100%, 21rem);
   min-width: 0;
   padding: .26rem;
-  border: 1px solid #6c7d91;
+  border: 1px solid #646464;
   border-radius: 1.9rem;
-  background: #0b111d;
-  box-shadow: 0 1.3rem 2.35rem rgb(0 0 0 / .27);
+  background: #111111;
+  box-shadow: var(--preview-shadow);
 }
 
 .broker-phone-screen {
@@ -126,7 +108,7 @@
   background: #fff;
 }
 
-.broker-phone-chrome span { width: 2.25rem; height: .21rem; border-radius: 1rem; background: #26344c; }
+.broker-phone-chrome span { width: 2.25rem; height: .21rem; border-radius: 1rem; background: #333333; }
 
 .broker-phone-header {
   display: flex;
@@ -174,7 +156,7 @@
 }
 
 .broker-phone-eyebrow { color: var(--phone-muted); font-size: .73rem; font-weight: 650; }
-.broker-phone-value { display: block; color: var(--phone-amount); font-size: clamp(1.18rem, 3.6vw, 1.85rem); font-weight: 730; letter-spacing: -.045em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.broker-phone-value { display: block; color: var(--phone-ink); font-size: clamp(1.18rem, 3.6vw, 1.85rem); font-weight: 730; letter-spacing: -.045em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .broker-phone-copy { color: var(--phone-muted); font-size: .81rem; }
 .broker-phone-card { padding: .7rem; border: 1px solid var(--phone-line); border-radius: .72rem; background: #fff; }
 .broker-phone-card[data-tone="featured"] { border-color: transparent; background: var(--phone-tint); }
@@ -198,7 +180,7 @@
   border-bottom: 1px solid var(--phone-line);
 }
 
-.broker-phone-trend span { flex: 1; border-radius: .2rem .2rem 0 0; background: #5679dc; opacity: .4; }
+.broker-phone-trend span { flex: 1; border-radius: .2rem .2rem 0 0; background: var(--phone-ink); opacity: .4; }
 .broker-phone-trend span:nth-last-child(-n+5) { opacity: .74; }
 
 .broker-phone-symbol {
@@ -243,7 +225,7 @@
 .broker-phone-section-heading { font-size: .84rem; font-weight: 700; }
 .broker-phone-order-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .18rem .5rem; }
 .broker-phone-order-counts { color: var(--phone-muted); font-size: .73rem; font-variant-numeric: tabular-nums; }
-.broker-phone-notice { padding: .62rem .68rem; border-radius: .58rem; background: var(--phone-tint); color: var(--phone-amount); font-size: .8rem; }
+.broker-phone-notice { padding: .62rem .68rem; border-radius: .58rem; background: var(--phone-tint); color: var(--phone-ink); font-size: .8rem; }
 .broker-phone-notice[data-tone="attention"] { background: #fff0d7; color: #7b4213; }
 .broker-phone-notice[data-tone="positive"] { background: #def2e6; color: #17543f; }
 .broker-phone-notice strong { display: block; margin-bottom: .14rem; }
@@ -267,7 +249,7 @@
 .broker-phone-primary { flex: 1 0 100%; background: var(--phone-accent); color: #fff; }
 .broker-phone-primary:hover { opacity: .88; }
 .broker-phone-primary:disabled { cursor: not-allowed; opacity: .5; }
-.broker-phone-secondary { flex: 1 1 auto; border-color: var(--phone-line); background: #fff; color: var(--phone-amount); }
+.broker-phone-secondary { flex: 1 1 auto; border-color: var(--phone-line); background: #fff; color: var(--phone-ink); }
 .broker-phone-secondary:hover { border-color: var(--phone-accent); }
 
 .broker-phone-order-field {
@@ -295,14 +277,14 @@
 .broker-phone-checkbox { display: flex; align-items: flex-start; gap: .44rem; cursor: pointer; }
 .broker-phone-checkbox input { width: 1rem; height: 1rem; flex: 0 0 1rem; margin-top: .1rem; accent-color: var(--phone-accent); }
 
-.broker-prototype-inspector { min-width: 0; padding: clamp(.82rem, 2vw, 1.35rem); }
-.broker-inspector-heading { color: #f2f6ff; font-size: 1.03rem; font-weight: 710; }
+.broker-prototype-inspector { min-width: 0; padding-block: clamp(.82rem, 2vw, 1.35rem); }
+.broker-inspector-heading { font-size: 1.03rem; font-weight: 710; }
 .broker-inspector-states { margin: .65rem 0 1rem; border-top: 1px solid var(--prototype-border); }
 .broker-inspector-states > div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem .65rem; padding: .57rem 0; border-bottom: 1px solid var(--prototype-border); }
 .broker-inspector-states dt { color: var(--prototype-muted); font-size: .79rem; }
-.broker-inspector-states dd { color: #eef4ff; font-size: .8rem; font-weight: 650; text-align: end; overflow-wrap: anywhere; }
-.broker-inspector-states [data-tone="positive"] dd { color: #a7efcd; }
-.broker-inspector-states [data-tone="attention"] dd { color: #ffdc9f; }
+.broker-inspector-states dd { font-size: .8rem; font-weight: 650; text-align: end; overflow-wrap: anywhere; }
+.broker-inspector-states [data-tone="positive"] dd { color: var(--prototype-positive); }
+.broker-inspector-states [data-tone="attention"] dd { color: var(--prototype-attention); }
 .broker-inspector-note { padding: .55rem 0 .55rem .72rem; border-left: 2px solid var(--prototype-highlight); }
 .broker-inspector-note h4 { color: var(--prototype-highlight); font-size: .87rem; font-weight: 695; }
 .broker-inspector-note p { margin-top: .2rem; color: var(--prototype-muted); font-size: .82rem; line-height: 1.65; }
@@ -318,7 +300,7 @@
   .broker-prototype-tabs { width: 100%; gap: .35rem; }
   .broker-prototype-tabs button { flex: 1 1 auto; padding-inline: .42rem; text-align: center; }
   .broker-prototype-grid { grid-template-columns: minmax(0, 1fr); }
-  .broker-prototype-stage { padding: .72rem; border-right: 0; border-bottom: 1px solid var(--prototype-border); }
+  .broker-prototype-stage { padding: .65rem; }
   .broker-phone-screen { min-height: 25.5rem; }
   .broker-phone-body { padding: .65rem .78rem; }
 }

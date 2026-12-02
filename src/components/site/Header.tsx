@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { navLinks, site } from "@/config/site";
 import { useTheme } from "@/lib/useTheme";
@@ -6,12 +6,52 @@ import { useTheme } from "@/lib/useTheme";
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
+
   const menuButton = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const themeAction = theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
 
   useEffect(() => {
     setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 12);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
+    function syncIndicator() {
+      if (!nav) return;
+      const active = nav.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
+      if (!active) {
+        setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+        return;
+      }
+      setPillStyle({
+        left: active.offsetLeft,
+        width: active.offsetWidth,
+        opacity: 1,
+      });
+    }
+
+    syncIndicator();
+    window.addEventListener("resize", syncIndicator);
+    return () => window.removeEventListener("resize", syncIndicator);
   }, [pathname]);
 
   useEffect(() => {
@@ -34,17 +74,44 @@ export function Header() {
   }
 
   return (
-    <header className="site-header safe-top">
+    <header className="site-header safe-top" data-scrolled={scrolled}>
       <div className="container-site site-header-row">
         <Link to="/" className="site-brand" aria-label={`${site.fullName}，返回首页`}>
+          <span className="site-brand-mark" aria-hidden="true" />
           <span className="site-brand-name">{site.name}</span>
           <span className="site-brand-en" lang="en">{site.nameEn}</span>
         </Link>
 
-        <nav className="site-nav" aria-label="主导航">{renderLinks()}</nav>
+        <nav className="site-nav" ref={navRef} aria-label="主导航">
+          <span
+            className="site-nav-pill"
+            aria-hidden="true"
+            style={{
+              transform: `translateX(${pillStyle.left}px)`,
+              width: `${pillStyle.width}px`,
+              opacity: pillStyle.opacity,
+            }}
+          />
+          {renderLinks()}
+        </nav>
 
         <div className="site-header-actions">
-          <button type="button" className="site-icon-button" onClick={toggleTheme} aria-label={themeAction} title={themeAction}>
+          {site.contact.email && (
+            <a href={`mailto:${site.contact.email}`} className="header-cta-link">
+              <span>联系我</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+            </a>
+          )}
+
+          <button
+            type="button"
+            className="site-icon-button theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label={themeAction}
+            title={themeAction}
+          >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {theme === "dark" ? (
                 <>

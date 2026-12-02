@@ -1,23 +1,58 @@
-import { ProjectCard } from "@/components/site/ProjectCard";
-import { glimmerFilm } from "@/config/glimmerFilm";
+import { useState } from "react";
+import { ProjectList } from "@/components/site/ProjectList";
 import { projects } from "@/config/projects";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 
+type FilterKey = "all" | "finance" | "ai" | "overseas";
+
+const filters: { key: FilterKey; label: string }[] = [
+  { key: "all", label: "全部案例" },
+  { key: "finance", label: "金融与合规" },
+  { key: "ai", label: "AI 独立产品" },
+  { key: "overseas", label: "海外平台" },
+];
+
+function matchesFilter(slug: string, filter: FilterKey) {
+  if (filter === "all") return true;
+  if (filter === "finance") return slug === "trade-order" || slug === "device-authorization";
+  if (filter === "ai") return slug === "glimmer";
+  return slug === "rebell";
+}
+
 export default function Portfolio() {
   useDocumentTitle("portfolio");
+  const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
+  const filteredProjects = projects.filter((p) => matchesFilter(p.slug, activeFilter));
 
   return (
-    <div className="container-site portfolio-page">
-      <div className="portfolio-intro">
-        <h1>作品集</h1>
-        <p>推演券商 App 的跨市场委托和证券解锁，查看规则、交互与验收如何对齐。也可以浏览微光 Glimmer 和海外商户平台案例。</p>
+    <>
+      <header className="site-page-intro">
+        <div className="container-site">
+          <p className="section-kicker">PORTFOLIO</p>
+          <h1 className="mt-2">作品集</h1>
+          <p className="case-lead">
+            精选 4 个代表性产品案例，涵盖个人投资金融 App 交易与账户安全、独立设计与开发的 AI 情绪产品，以及海外商户平台全流程交付。
+          </p>
+          <div className="filter-bar" role="tablist" aria-label="按领域筛选作品">
+            {filters.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === f.key}
+                className="filter-pill"
+                data-active={activeFilter === f.key}
+                onClick={() => setActiveFilter(f.key)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </header>
+      <div className="container-site site-document-page">
+        <ProjectList projects={filteredProjects} heading="h2" showStatus />
       </div>
-
-      <div className="project-grid">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} heading="h2" film={project.preview === "glimmer" ? glimmerFilm : undefined} />
-        ))}
-      </div>
-    </div>
+    </>
   );
 }

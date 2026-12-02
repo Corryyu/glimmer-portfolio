@@ -26,10 +26,10 @@ export default function GlimmerCase() {
   const c = glimmerCase;
   return (
     <CaseStudy
+      tone="glimmer"
       title={c.overview.name}
       description={c.overview.positioning}
       facts={[c.overview.platform, c.overview.period, "持续开发中"]}
-      kind="glimmer"
       chapters={chapters}
       demoPath="/glimmer"
     >
