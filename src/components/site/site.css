@@ -1721,7 +1721,6 @@
 }
 
 .resume-summary-text {
-  max-width: 46rem;
   margin-top: 1rem;
   color: rgb(var(--ink-secondary));
   font-size: 0.96rem;
@@ -1777,7 +1776,6 @@
   margin-top: 0.85rem;
   padding-inline-start: 1.1rem;
   list-style: disc;
-  max-width: 52rem;
   color: rgb(var(--ink-secondary));
   font-size: 0.92rem;
   line-height: 1.72;
