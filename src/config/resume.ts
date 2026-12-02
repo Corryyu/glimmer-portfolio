@@ -1,5 +1,5 @@
 import type { WorkExperience, Education, SkillGroup } from "@/types";
-import { brokerProjects } from "./projects";
+import { brokerProjects, rebellDeepProjects, rebellProject } from "./projects";
 
 /** 公开展示的工作经历，按任职时间倒序排列。 */
 export const workExperience: WorkExperience[] = [
@@ -24,6 +24,10 @@ export const workExperience: WorkExperience[] = [
       "增长与运营产品：从 0 到 1 设计营销中心与优惠券系统，支持商户自主发券、平台统一活动配置、第三方优惠聚合及效果追踪。",
       "平台规则与风险控制：梳理 C/B/后台多端状态流转、角色权限及关键操作边界，设计操作日志、审计与异常行为追踪能力，提升平台安全性与可追溯性。",
       "AI 产品工作流：基于 Claude Skill 搭建“需求解析—PRD 生成—设计一致性校验—Xray 测试用例”工作流，设计结构化 Prompt 与校验规则，PRD 产出效率提升 3 倍以上；以英文完成需求文档并协同跨国研发团队交付。",
+    ],
+    cases: [
+      ...Object.values(rebellDeepProjects).map((project) => ({ label: project.name, to: project.casePath })),
+      { label: rebellProject.name, to: rebellProject.casePath },
     ],
   },
   {
