@@ -83,7 +83,7 @@ export function Header() {
 
         <nav className="site-nav" ref={navRef} aria-label="主导航">
           <span
-            className="site-nav-indicator"
+            className="site-nav-pill"
             aria-hidden="true"
             style={{
               transform: `translateX(${indicator.left}px)`,
@@ -96,7 +96,7 @@ export function Header() {
 
         <div className="site-header-actions">
           {site.contact.email && (
-            <a href={`mailto:${site.contact.email}`} className="header-contact-link">
+            <a href={`mailto:${site.contact.email}`} className="header-cta-link">
               联系我
             </a>
           )}
@@ -108,7 +108,7 @@ export function Header() {
             aria-label={themeAction}
             title={themeAction}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {theme === "dark" ? (
                 <>
                   <circle cx="12" cy="12" r="4" />
@@ -129,7 +129,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d={menuOpen ? "M18 6 6 18M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
             </svg>
           </button>

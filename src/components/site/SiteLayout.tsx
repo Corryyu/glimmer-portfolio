@@ -28,12 +28,9 @@ function RouteContent({ main }: { main: RefObject<HTMLElement> }) {
     const root = main.current;
     if (!root) return;
 
-    const elements = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (elements.length === 0) return;
-
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!("IntersectionObserver" in window) || reduceMotion) {
-      elements.forEach((el) => el.setAttribute("data-entered", ""));
+      root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => el.setAttribute("data-entered", ""));
       return;
     }
 
@@ -45,15 +42,29 @@ function RouteContent({ main }: { main: RefObject<HTMLElement> }) {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
 
-    elements.forEach((element) => {
-      if (element.hasAttribute("data-entered")) return;
-      observer.observe(element);
-    });
+    const observed = new WeakSet<Element>();
+    function scan() {
+      if (!root) return;
+      root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+        if (el.hasAttribute("data-entered") || observed.has(el)) return;
+        observed.add(el);
+        observer.observe(el);
+      });
+    }
 
-    return () => observer.disconnect();
+    scan();
+
+    // 监听懒加载页面与筛选切换动态挂载的新元素，避免元素停留在透明状态
+    const mutationObserver = new MutationObserver(scan);
+    mutationObserver.observe(root, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      observer.disconnect();
+    };
   }, [main, pathname]);
 
   return (
