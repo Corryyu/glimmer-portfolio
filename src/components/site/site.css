@@ -1,36 +1,36 @@
 /* ==========================================================================
-   Pure White & Luminous Vibrant Design System
-   Crisp #FFFFFF Canvas · Electric Cobalt · Fresh Emerald & Iris · Fluid Motion
+   Pure White & Glimmer Brand Violet Design System
+   Crisp #FFFFFF Canvas · Glimmer Purple (#5B50D6) · Fresh Emerald · Fluid Motion
    ========================================================================== */
 
 .site-frame {
   --canvas: 255 255 255;
-  --canvas-soft: 247 249 252;
+  --canvas-soft: 247 248 252;
   --canvas-surface: 255 255 255;
-  --canvas-border: 229 235 242;
-  --ink: 13 17 23;
-  --ink-secondary: 75 85 99;
-  --ink-tertiary: 115 128 145;
+  --canvas-border: 230 232 242;
+  --ink: 15 16 24;
+  --ink-secondary: 76 80 98;
+  --ink-tertiary: 118 122 142;
 
-  --site-accent: #2563eb;
-  --site-accent-rgb: 37 99 235;
-  --site-accent-surface: #eff6ff;
-  --site-primary: #0d1117;
+  --site-accent: #5b50d6;
+  --site-accent-rgb: 91 80 214;
+  --site-accent-surface: #f2f1fe;
+  --site-primary: #14141f;
   --site-on-primary: #ffffff;
-  --site-primary-hover: #2563eb;
+  --site-primary-hover: #5b50d6;
 
   --finance-surface: #ecfdf5;
   --finance-ink: #059669;
   --finance-rgb: 5 150 105;
 
-  --glimmer-surface: #f5f3ff;
-  --glimmer-ink: #6d28d9;
-  --glimmer-rgb: 109 40 217;
+  --glimmer-surface: #f2f1fe;
+  --glimmer-ink: #5b50d6;
+  --glimmer-rgb: 91 80 214;
 
   --trade-highlight: #d1fae5;
-  --glimmer-highlight: #ede9fe;
-  --glimmer-highlight-hover: #ddd6fe;
-  --glimmer-on-highlight: #4c1d95;
+  --glimmer-highlight: #eae8fd;
+  --glimmer-highlight-hover: #dcd8fc;
+  --glimmer-on-highlight: #3a319c;
 
   --receipt-wait-surface: #fffbeb;
   --receipt-wait-border: #fcd34d;
@@ -42,14 +42,14 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --card-shadow:
-    0 1px 2px rgb(15 23 42 / 0.04),
-    0 8px 24px -12px rgb(15 23 42 / 0.08);
+    0 1px 2px rgb(15 16 24 / 0.04),
+    0 8px 24px -12px rgb(15 16 24 / 0.08);
   --card-shadow-hover:
-    0 4px 12px rgb(15 23 42 / 0.05),
-    0 18px 36px -14px rgb(37 99 235 / 0.14);
+    0 4px 12px rgb(15 16 24 / 0.05),
+    0 18px 36px -14px rgb(91 80 214 / 0.16);
   --preview-shadow:
-    0 1px 3px rgb(15 23 42 / 0.05),
-    0 16px 38px -14px rgb(15 23 42 / 0.14);
+    0 1px 3px rgb(15 16 24 / 0.05),
+    0 16px 38px -14px rgb(15 16 24 / 0.14);
 
   --section-padding: clamp(2.6rem, 5.4vw, 4.8rem);
   --header-height: 4.25rem;
@@ -60,33 +60,33 @@
 }
 
 .dark .site-frame {
-  --canvas: 9 11 16;
-  --canvas-soft: 15 19 28;
-  --canvas-surface: 17 22 32;
-  --canvas-border: 32 41 58;
-  --ink: 248 250 252;
-  --ink-secondary: 158 171 191;
-  --ink-tertiary: 112 126 148;
+  --canvas: 10 11 16;
+  --canvas-soft: 16 18 26;
+  --canvas-surface: 20 22 33;
+  --canvas-border: 36 39 56;
+  --ink: 248 249 252;
+  --ink-secondary: 164 168 189;
+  --ink-tertiary: 118 122 145;
 
-  --site-accent: #60a5fa;
-  --site-accent-rgb: 96 165 250;
-  --site-accent-surface: rgba(96, 165, 250, 0.14);
+  --site-accent: #8b82f6;
+  --site-accent-rgb: 139 130 246;
+  --site-accent-surface: rgba(139, 130, 246, 0.15);
   --site-primary: #ffffff;
-  --site-on-primary: #090b10;
-  --site-primary-hover: #60a5fa;
+  --site-on-primary: #0a0b10;
+  --site-primary-hover: #8b82f6;
 
   --finance-surface: rgba(16, 185, 129, 0.13);
   --finance-ink: #34d399;
   --finance-rgb: 52 211 153;
 
-  --glimmer-surface: rgba(167, 139, 250, 0.14);
-  --glimmer-ink: #c4b5fd;
-  --glimmer-rgb: 196 181 253;
+  --glimmer-surface: rgba(139, 130, 246, 0.16);
+  --glimmer-ink: #a59ef9;
+  --glimmer-rgb: 165 158 249;
 
   --trade-highlight: rgba(16, 185, 129, 0.18);
-  --glimmer-highlight: rgba(167, 139, 250, 0.22);
-  --glimmer-highlight-hover: rgba(167, 139, 250, 0.32);
-  --glimmer-on-highlight: #f5f3ff;
+  --glimmer-highlight: rgba(139, 130, 246, 0.22);
+  --glimmer-highlight-hover: rgba(139, 130, 246, 0.34);
+  --glimmer-on-highlight: #f5f4ff;
 
   --receipt-wait-surface: rgba(245, 158, 11, 0.13);
   --receipt-wait-border: rgba(245, 158, 11, 0.35);
@@ -100,7 +100,7 @@
     0 10px 28px -12px rgb(0 0 0 / 0.5);
   --card-shadow-hover:
     0 6px 18px rgb(0 0 0 / 0.35),
-    0 22px 44px -16px rgb(96 165 250 / 0.16);
+    0 22px 44px -16px rgb(139 130 246 / 0.2);
   --preview-shadow:
     0 2px 6px rgb(0 0 0 / 0.3),
     0 20px 44px -16px rgb(0 0 0 / 0.7);
